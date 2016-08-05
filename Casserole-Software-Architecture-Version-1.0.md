@@ -13,4 +13,28 @@ With these constraints in mind, we present the Casserole Software Architecture, 
 
 # Components
 
-![CSC](https://drive.google.com/open?id=0B2F89Kf8yBh9UWRocVhQQUVkN0k)
+Just like a delicious baked casserole, There are many parts to the software architecture. These parts (again, much like a casserole) are layered and inter-related.
+
+## Physical Robot
+
+## Driver Station PC
+
+## RoboRIO and friends
+
+## WPI Lib
+
+## RobotIO()
+
+## Casserole Drivers
+
+## TaskState()
+
+## Subsystems
+
+## CasseroleWebserver()
+
+## CasseroleConfig()
+
+
+
+![CSC](http://i.imgur.com/9x3lDm6.png)
