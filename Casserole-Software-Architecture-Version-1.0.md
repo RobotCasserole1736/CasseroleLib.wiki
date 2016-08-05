@@ -10,3 +10,7 @@ The driving constraints for software in FRC robotics:
    - Solution: common class for all task-global states. Subsystems communicate through these global states alone, rather than directly with each other.
 
 With these constraints in mind, we present the Casserole Software Architecture, version 1.0. 
+
+# Components
+
+[!CSC](https://drive.google.com/open?id=0B2F89Kf8yBh9SURsUDlzSGk3bWc)
