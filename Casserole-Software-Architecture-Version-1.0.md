@@ -33,7 +33,15 @@ Additionally, devices such as webcams or coprocessors also fall into this catego
 
 ## WPI Lib
 
+The software running immediately on the RoboRIO is WPI Lib - these are the libraries (maintained by Worcester Polytechnic Institute), plus the operating system & firmware, which abstract the inner workings of the roboRIO to useful functions. These functions still reference hardware IO devices (SPI Ports, I2C Ports, PWM output Ports, Digital Inputs, etc). Using these functions, we can control individual hardware devices or learn things about the inputs to the robot (sensors, driver inputs, or otherwise)
+
 ## RobotIO()
+
+This is the first robot software layer that Robot Casserole fully defines. RobotIO{} is the class which translates information about the robot hardware into meaningful state variables.
+
+For example, if someone tells you, "Pin 3 is high!" you will likely be left saying "That's nice. What is hooked into pin 3? What does a high value on pin 3 mean? Why should I care? Where is the edible casserole?" All of which are very valid questions. 
+
+WPI Lib knows what pin 3 is. It can tell you if it is high or low. 
 
 ## Casserole Drivers
 
