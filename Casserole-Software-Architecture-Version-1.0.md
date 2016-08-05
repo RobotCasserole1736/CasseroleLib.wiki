@@ -13,4 +13,4 @@ With these constraints in mind, we present the Casserole Software Architecture, 
 
 # Components
 
-[!CSC](https://drive.google.com/open?id=0B2F89Kf8yBh9SURsUDlzSGk3bWc)
+![CSC](https://drive.google.com/open?id=0B2F89Kf8yBh9UWRocVhQQUVkN0k)
