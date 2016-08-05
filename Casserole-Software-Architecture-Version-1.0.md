@@ -41,7 +41,27 @@ This is the first robot software layer that Robot Casserole fully defines. Robot
 
 For example, if someone tells you, "Pin 3 is high!" you will likely be left saying "That's nice. What is hooked into pin 3? What does a high value on pin 3 mean? Why should I care? Where is the edible casserole?" All of which are very valid questions. 
 
-WPI Lib knows what pin 3 is. It can tell you if it is high or low. 
+WPI Lib knows what pin 3 is. It can tell you if it is high or low. It does not know what the physical robot looks like, though. It cannot tell you what is plugged into pin 3. It cannot tell you high on pin 3 means.
+
+RobotIO's job is to translate "Pin 3 is high!" into something more meaningful to the robot software designer. A more meaningful variable is something like:
+
+    public bool arm_upper_limit_switch_depressed = true;
+
+This variable is a proper "State" variable. It describes the state of some part of the robot. The translation between pin value and state is likely trivial, but even the simple rename will help greatly in the next layer of the software stack.
+
+### Required methods
+
+    public void init();
+
+Init must initalize all hardware devices which will be read or written to. Limit switches, motor controllers, whatever it is. Init is where all the at-boot setup must occur.
+
+    public void get_inputs();
+
+The get_inputs method will query all hardware devices _as quickly as possible_ and assign proper values to global state variables based on those hardware device values. This might mean inverting some inputs, scaling some analog values into engineering units (ex: psi), or whatever. 
+
+    public void set_outputs();
+
+The set_outputs method will take present values in the task-global state class, and assign values to hardware devices (motor controllers, solenoids, etc) depending on the global state values. Again, some conversion might be entailed too, but the idea is you take physically meaningful state values and do the "dirty work" of converting them to outputs which are meaningful to the actual hardware devices.
 
 ## Casserole Drivers
 
