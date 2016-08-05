@@ -36,5 +36,6 @@ Just like a delicious baked casserole, There are many parts to the software arch
 ## CasseroleConfig()
 
 
+# Architectural Stackup
 
 ![CSC](http://i.imgur.com/9x3lDm6.png)
