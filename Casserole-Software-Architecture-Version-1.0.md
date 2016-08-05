@@ -17,9 +17,19 @@ Just like a delicious baked casserole, There are many parts to the software arch
 
 ## Physical Robot
 
+This is all the mechanical systems, electrical systems, nuts, bolts, hopes, and dreams of those folks who have to wear safety glasses all the time. The actual robot. The thing people see. The thing the software must control. 
+
 ## Driver Station PC
 
+The user interface must all be done through the driver station PC. The required FRC driver station performs all safety-crucial communications with the robot via this device. Additionally, the PC's web browser can be used to access the web server interface to the robot. Ultimately, this is where all human commands enter the software stack, and where all knowledge of the robot's behavior can be routed back so the humans may observe it.
+
 ## RoboRIO and friends
+
+Immediately controlling the robot hardware is the RoboRIO. This programmable electrical equipment is the mechanism which allows the software to actually run, and control physical devices. 
+
+The FRC libraries, in conjunction with Casserole customization, allow software to be loaded from the development environment onto the RoboRIO.
+
+Additionally, devices such as webcams or coprocessors also fall into this category. They can have configurations applied to them, and communicate back with either the rest of the software, or the robot.
 
 ## WPI Lib
 
