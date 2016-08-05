@@ -65,9 +65,33 @@ The set_outputs method will take present values in the task-global state class, 
 
 ## Casserole Drivers
 
+These are helper converters, most likely libraries part of CasseroleLib. They simplify the transactions of meaningful values from some devices, such as LED strings, digital gyroscopes, etc. They often use special embedded hardware data buses, such as I2C or SPI. 
+
 ## TaskState()
 
+The task state class is the task-global holding class for values which represent some physical condition of the robot. Although physical states may be thought of as belonging to some component of the robot, from a software perspective, they may be shared between many subsystems. This is not just because different subsystems on the robot interact physically, it is also because logging, data reporting, calibration, and other software mechanisms presume these values will be available. Keeping them in a central spot is a clear way of indicating what is available for interfacing between subsystems, and what is clearly internal to a subsystem.
+
+TaskState will have an init() method to allocate memory, a reset() method to return states to a known initial value, and lots of public constants.
+
 ## Subsystems
+
+A software subsystem will roughly correlate to a physical subsystem on the robot (think drivetrain, or shooter, or intake, or whatever).
+
+### Required Methods
+
+    public void init();
+
+The init method will be called at boot time. It will mostly be for allocating memory. Anything which should be done exactly once (when the robot boots) should be done here.
+
+    public void reset();
+
+The reset method restores internal state to a known set of values. For a gyro, this might reset the angle back to 0. In any case, this method will be called during teleop_init() or autonomous_init(), right before periodic code starts running. This is the opportunity to bring the subsystem back to a known state before actually running the controls associated with it.
+
+    public void update();
+
+This method is designed to transform the internal state of the subsystem (and the global state of the robot) appropriately for the present control loop. It must not block (loop and prevent other subsystems from running). No hardware IO access should be done at this time - only states should be updated.
+
+There may be multiple update functions available for a given subsystem, depending on what it needs to do. Subsystems should minimize nested update() calls to other subsystems - the goal here is to make the subsystems as independent as possible.
 
 ## CasseroleWebserver()
 
@@ -77,3 +101,9 @@ The set_outputs method will take present values in the task-global state class, 
 # Architectural Stackup
 
 ![CSC](http://i.imgur.com/9x3lDm6.png)
+
+# Managing multiple rates
+
+## 2 Tasks depend on the same hardware input device
+
+## Task depends on input from other task
