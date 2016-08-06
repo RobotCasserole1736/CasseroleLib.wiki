@@ -100,7 +100,7 @@ There may be multiple update functions available for a given subsystem, dependin
 
 # Architectural Stackup
 
-![CSC](http://i.imgur.com/9x3lDm6.png)
+![CSC](http://i.imgur.com/I5W7kwc.png)
 
 # Managing multiple rates
 
