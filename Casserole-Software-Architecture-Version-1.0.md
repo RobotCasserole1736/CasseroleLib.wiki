@@ -6,8 +6,8 @@ The driving constraints for software in FRC robotics:
   - Accessing hardware devices is costly. It takes lots of time, robbing the processor of crucial cycles to get other things done. Care must be taken to access hardware no more often than necessary.
     - Solution: Memory is abundant. Access the hardware device once, store results in memory. 
   - Subsystems which are tied together must clearly define their interfaces
-    - Getters and setters are a partial solution for internal variables, but some values are truly shared between modules. Since the robot is one physical device, keeping all common state variables in a common spot helps facilitate interactions between modules. 
-   - Solution: common class for all task-global states. Subsystems communicate through these global states alone, rather than directly with each other.
+    - Getters and setters are a partial solution for internal variables, but some values are truly shared between modules. Since the robot is one physical device, keeping as many common state variables as possible in a common spot helps facilitate interactions between modules. 
+   - Solution: common class for all task-global states. Subsystems can have some of their own state, but things which are truly global go into the global state class. Limiting interdependence between subsystem
 
 With these constraints in mind, we present the Casserole Software Architecture, version 1.0. 
 
@@ -93,7 +93,17 @@ This method is designed to transform the internal state of the subsystem (and th
 
 There may be multiple update functions available for a given subsystem, depending on what it needs to do. Subsystems should minimize nested update() calls to other subsystems - the goal here is to make the subsystems as independent as possible.
 
+### Parts
+
+Aside from the main logic, each subsystem maintains its own set of configurations and state. 
+
+The tunable config values associated with each subsystem should be specific to that subsystem only. Subsystems cannot utilize tune values from other subsystems. Any tune value which is shared should be placed in the global config class.
+
+Similarly with the state section, each subsystem may define some common state for things associated with that subsystem. Care should be taken to limit the inter-dependence of subsystems. This enables portability. However, in many situations, having subsystems directly depend on each other is preferable.
+
 ## CasseroleWebserver()
+
+The webserver class is a special subsystem which directly communicates with the host PC to generate a webpage. On this webpage is displayed information about the internal state of the software. Additionally, configuration values can be altered.
 
 ## CasseroleConfig()
 
