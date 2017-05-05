@@ -55,11 +55,9 @@ The driver view message stream is available at
     
     ws://roboRIO-1736-FRC.local:5805/driverviewstream
 
-## Connecting
 
 ## Types of Messages
 
-## Types of Messages
 
 # State View
 
@@ -67,12 +65,21 @@ The driver view message stream is available at
 
 ## Connecting
 
+The driver view message stream is available at
+    
+    ws://roboRIO-1736-FRC.local:5805/statestream
+
 ## Types of Messages
+
 
 # Calibration View
 
 ## Overview
 
 ## Connecting
+
+The driver view message stream is available at
+    
+    ws://roboRIO-1736-FRC.local:5805/calstream
 
 ## Types of Messages
