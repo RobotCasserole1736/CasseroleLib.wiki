@@ -21,13 +21,43 @@ A dial is a numeric display. It is designed to provide a graphical representatio
 The purpose for the acceptable (green/red) range is to indicate to a reader at a glance whether the value is in a good range or not. Reading the actual number is useful, but takes time. Ideally, the user should be able to simply evaluate "is the dial pointed at green or not" much faster than reading and interpreting a number.
 
 ### Boolean
-A boolean is a display which can be either ON or OFF. This is like an LED indicator. It is bright to indicate active, or dim to indicate inactive. The color is fixed at red, green, or yellow. Lights should stay off for normal operation. 
+A boolean is a display which can be either ON or OFF. This is like an LED indicator. It is bright to indicate active, or dim to indicate inactive. The color is fixed at red, green, or yellow. Lights should stay off for normal operation. The color indicates the severity of the condition indicated:
+
+ - Green - Good/Acceptable but non-default state
+ - Yellow - Problem condition which will probably resolve itself soon.
+ - Red - Problem condition which will not resolve itself soon.
+
+Problem conditions are generally any condition which limits robot performance. This includes a drivetrain speed limiter, low system pressure, a shooter wheel speed which is transitioning from off to on, etc.
+
+The boolean display provides configurations for color, and a text string to label the indicator.
 
 ### String
 
+The string display is a general purpose display to show any information which can be represented with a short string of text. This could include robot operational state, autonomous mode name, battery voltage (as a decimal), etc.
+
+The string display has configuration only for the name of the display.
+
 ### Webcam
 
+A webcam display is an indication to the user that a useful mjpg stream is being produced from the robot. It should be displayed to the user.
+
+Our webcam display object provides configurations for the following
+
+ - Address - what web address the user should expect an mjpg stream at
+ - Rotation - how many degrees of rotation the user should apply to the image before displaying it to the user.
+ - Crosshair location - a x/y position to draw a crosshair overlay on the image at. This is useful for alignment of the robot with a static target.
+
+Additionally, the robot may send updates to the crosshair location on the image. This allows the robot to indicate how it is tracking a moving target (presumably via vision processing, or similar).
+
 ## Connecting
+
+The driver view message stream is available at
+    
+    ws://roboRIO-1736-FRC.local:5805/driverviewstream
+
+## Connecting
+
+## Types of Messages
 
 ## Types of Messages
 
