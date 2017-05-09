@@ -1,3 +1,5 @@
+The following is notes from two mentors' attempt at organizing the ballooning piece of code that makes up Casseroles' common year-to-year utilities. It has not yet been implemented.
+
 # Introduction
 
 Like anything, good software requires forethought and thorough design to robust and extensible. Well-architected software is easy to understand and maintain. Poorly architected software leaves the developer questioning every change, and whether it broke something else. Object oriented programming helps enforce many good architectural paradigms, but the needs of a real-time system enforce more constraints.
